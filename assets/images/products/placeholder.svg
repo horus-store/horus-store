@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="لا توجد صورة">
+  <defs>
+    <linearGradient id="phBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#phBg)"/>
+  <g transform="translate(200 150)" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-56" y="-56" width="112" height="112" rx="18" fill="#FFFFFF"/>
+    <rect x="-26" y="-26" width="52" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+    <path d="M-56 -30h-14M-56 0h-14M-56 30h-14M56 -30h14M56 0h14M56 30h14M-30 -56v-14M0 -56v-14M30 -56v-14M-30 56v14M0 56v14M30 56v14"/>
+  </g>
+  <text x="200" y="252" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="18" font-weight="700" fill="#64748B">صورة القطعة غير متاحة</text>
+</svg>
