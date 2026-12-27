@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حورس ستور</title>
+  <meta name="description" content="حورس ستور – متجرك المصري لقطع الكمبيوتر والهاردوير: معالجات، كروت شاشة، لوحات أم، رامات، وحدات تخزين وتجميعات جاهزة. قطع جديدة ومستعملة مضمونة، احجز عبر واتساب.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
+  <link rel="preload" href="assets/fonts/Cairo-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Cairo-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
+</head>
+<body>
+
+  <a class="skip-link" href="#products">تخطَّ إلى قطع الكمبيوتر</a>
+
+  <!-- ============================ واجهة المتجر ============================ -->
+  <div id="storeApp">
+
+    <header class="site-header" id="siteHeader">
+      <!-- الشريط العلوي -->
+      <div class="topbar">
+        <div class="container topbar__inner">
+          <div class="topbar__messages">
+            <span><span data-icon="truck" data-icon-size="16"></span> شحن سريع لكل محافظات مصر</span>
+            <span><span data-icon="shield-check" data-icon-size="16"></span> ضمان معتمد على كل القطع</span>
+            <span><span data-icon="badge-check" data-icon-size="16"></span> قطع أصلية 100%</span>
+          </div>
+          <a class="topbar__phone" data-wa-link href="#" target="_blank" rel="noopener">
+            <span data-icon="whatsapp" data-icon-size="16"></span>
+            <span>للطلب والاستفسار: <b data-wa-display>01028172762</b></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- الشريط الرئيسي -->
+      <div class="header-main">
+        <div class="container header-main__inner">
+          <a href="#/" class="brand" aria-label="حورس ستور">
+            <span class="brand__mark" data-brand-mark="48"></span>
+            <span class="brand__text">
+              <strong>حورس <em>ستور</em></strong>
+              <small>HORUS STORE</small>
+            </span>
+          </a>
+
+          <div class="header-search">
+            <div class="search-box" role="search">
+              <span class="search-box__icon" data-icon="search" data-icon-size="20"></span>
+              <input id="searchInput" type="search" placeholder="ابحث عن معالج، كارت شاشة، رامات…" autocomplete="off" aria-label="ابحث عن قطعة بالاسم أو المواصفات">
+              <button class="search-box__clear" id="searchClear" type="button" hidden aria-label="مسح البحث">
+                <span data-icon="x" data-icon-size="16"></span>
+              </button>
+              <kbd class="search-box__hint" title="اضغط / للبحث السريع">/</kbd>
+            </div>
+            <div class="quick-filters" role="group" aria-label="فلترة سريعة حسب حالة القطعة">
+              <button type="button" class="quick-filter is-active" data-condition="all" aria-pressed="true">الكل</button>
+              <button type="button" class="quick-filter" data-condition="new" aria-pressed="false"><i class="dot dot--new"></i>جديد</button>
+              <button type="button" class="quick-filter" data-condition="used" aria-pressed="false"><i class="dot dot--used"></i>مستعمل</button>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn--consign consign-entry" id="consignOpenBtn" aria-label="بيع بالوسيط" aria-haspopup="dialog">
+              <span data-icon="tag" data-icon-size="18"></span>
+              <span class="consign-entry__label">بيع بالوسيط</span>
+            </button>
+            <button type="button" class="cart-btn" id="cartOpenBtn" aria-label="فتح سلة الحجوزات" aria-haspopup="dialog">
+              <span class="cart-btn__icon" data-icon="shopping-cart" data-icon-size="21"></span>
+              <span class="cart-btn__label">السلة</span>
+              <span class="cart-btn__count" id="cartCount">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط الأقسام -->
+      <nav class="cat-nav" aria-label="أقسام الهاردوير">
+        <div class="container cat-nav__inner" id="categoryNav"></div>
+      </nav>
+    </header>
+
+    <main id="mainContent">
+
+      <!-- البنر الرئيسي -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero__card">
+            <div class="hero__pattern" aria-hidden="true"></div>
+            <div class="hero__content">
+              <span class="hero__eyebrow">
+                <span class="pulse-dot"></span>
+                وجهتك الأولى لهاردوير الكمبيوتر في مصر
+              </span>
+              <h1>قوّي جهازك بـ <span class="text-primary">أقوى قطع الهاردوير</span><br>بأسعار <span class="hero__underlined">مصرية حقيقية</span></h1>
+              <p class="hero__desc">
+                معالجات، كروت شاشة، رامات وتجميعات جاهزة — قطع جديدة ومستعملة مفحوصة بالكامل،
+                بضمان واضح وشحن لكل المحافظات أو استلام مجاني من الفرع.
+              </p>
+              <div class="hero__actions">
+                <button class="btn btn--primary btn--lg" id="heroBrowseBtn" type="button">
+                  تصفح القطع
+                  <span data-icon="arrow-left" data-icon-size="19"></span>
+                </button>
+                <a class="btn btn--soft btn--lg" href="#categories">تسوّق حسب القسم</a>
+              </div>
+              <div class="hero__stats">
+                <div class="hero-stat">
+                  <strong id="heroStockCount">30</strong>
+                  <span>قطعة متاحة الآن</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>8</strong>
+                  <span>أقسام هاردوير</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>100%</strong>
+                  <span>قطع أصلية ومضمونة</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__visual" aria-hidden="true">
+              <div class="hero__ring"></div>
+              <div class="hero__glow"></div>
+              <img class="hero__pc" src="assets/images/products/pc-corsair.webp" alt="" width="1000" height="1000" fetchpriority="high">
+              <span class="hero__spark hero__spark--1"></span>
+              <span class="hero__spark hero__spark--2"></span>
+              <span class="hero__spark hero__spark--3"></span>
+
+              <div class="float-chip float-chip--gpu">
+                <span class="float-chip__icon"><span data-icon="gpu" data-icon-size="21"></span></span>
+                <span class="float-chip__text">
+                  <small>كارت شاشة</small>
+                  <strong>RTX 4070 SUPER</strong>
+                </span>
+              </div>
+              <div class="float-chip float-chip--cpu">
+                <span class="float-chip__icon float-chip__icon--gold"><span data-icon="cpu" data-icon-size="21"></span></span>
+                <span class="float-chip__text">
+                  <small>معالج</small>
+                  <strong>Ryzen 7 7800X3D</strong>
+                </span>
+              </div>
+              <div class="hero__offer">
+                <small>خصومات تصل إلى</small>
+                <strong id="heroOffer">19%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- شريط الثقة -->
+      <section class="trust-strip" aria-label="مميزات حورس ستور">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-item__icon"><span data-icon="truck" data-icon-size="24"></span></span>
+              <div>
+                <strong>شحن لكل المحافظات</strong>
+                <span>أو استلام مجاني من الفرع</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-item__icon trust-item__icon--gold"><span data-icon="shield-check" data-icon-size="24"></span></span>
+              <div>
+                <strong>ضمان واضح وموثّق</strong>
+                <span>ضمان وكيل أو ضمان تست للمستعمل</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-item__icon trust-item__icon--green"><span data-icon="badge-check" data-icon-size="24"></span></span>
+              <div>
+                <strong>قطع مفحوصة 100%</strong>
+                <span>اختبار كامل قبل التسليم</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-item__icon trust-item__icon--navy"><span data-icon="headset" data-icon-size="24"></span></span>
+              <div>
+                <strong>دعم فني حقيقي</strong>
+                <span>فريق حورس معاك على واتساب</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأقسام -->
+      <section class="section categories-section" id="categories">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow">تسوّق بذكاء</span>
+            <h2 class="section-title">تسوّق حسب القسم</h2>
+            <p class="section-subtitle">كل اللي جهازك محتاجه في مكان واحد — من المعالج لكيس التجميعة.</p>
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- المنتجات -->
+      <section class="section products-section" id="products">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">تشكيلة حورس</span>
+              <h2 class="section-title">قطع الكمبيوتر <span class="count-pill" id="productsCount">6 قطع</span></h2>
+              <p class="section-subtitle" id="productsSubtitle">جديدة ومستعملة… مفحوصة وبتفاصيل واضحة قبل الحجز.</p>
+            </div>
+            <div class="products-toolbar">
+              <label class="sort-control" for="sortSelect">
+                <span data-icon="filter" data-icon-size="17"></span>
+                <span class="sort-control__label">ترتيب حسب</span>
+                <select id="sortSelect" aria-label="ترتيب القطع">
+                  <option value="featured">الترتيب المميز</option>
+                  <option value="newest">الأحدث أولاً</option>
+                  <option value="price-asc">السعر: من الأقل للأعلى</option>
+                  <option value="price-desc">السعر: من الأعلى للأقل</option>
+                  <option value="discount">الأعلى خصماً</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="active-filters" id="activeFilters" hidden></div>
+
+          <div class="product-grid" id="productGrid"></div>
+
+          <div class="empty-state" id="productsEmpty" hidden>
+            <span class="empty-state__icon" data-icon="search" data-icon-size="34"></span>
+            <h3>مفيش قطع مطابقة لبحثك</h3>
+            <p>جرّب كلمات بحث مختلفة أو امسح الفلاتر لعرض كل القطع المتاحة.</p>
+            <button type="button" class="btn btn--primary" id="clearFiltersBtn">
+              <span data-icon="refresh" data-icon-size="18"></span>
+              مسح الفلاتر وعرض الكل
+            </button>
+          </div>
+
+          <div class="products-foot">
+            <span><span data-icon="shield-check" data-icon-size="17"></span> كل الأسعار شاملة الضريبة — الحجز مجاني والتأكيد عبر واتساب.</span>
+            <span><span data-icon="refresh" data-icon-size="17"></span> ضمان استبدال أو استرجاع خلال فترة الضمان المعلنة.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- بانر تجميع البي سي -->
+      <section class="build-section" aria-label="خدمة تجميع أجهزة الكمبيوتر">
+        <div class="container">
+          <div class="build-card">
+            <div class="build-card__pattern" aria-hidden="true"></div>
+            <div class="build-card__content">
+              <span class="eyebrow eyebrow--gold">خدمة تجميع البي سي</span>
+              <h2>مش لاقي التجميعة اللي على مقاسك؟</h2>
+              <p>ابعتلنا ميزانيتك والاستخدام (ألعاب، تصميم، مونتاج أو شغل)، وفريق حورس يجهّزلك تجميعة متوازنة بقطع أصلية وضمان واضح.</p>
+              <ul class="build-list">
+                <li><span data-icon="check-circle" data-icon-size="18"></span> اختيار قطع متوافقة 100%</li>
+                <li><span data-icon="check-circle" data-icon-size="18"></span> تجميع وتست كامل قبل التسليم</li>
+                <li><span data-icon="check-circle" data-icon-size="18"></span> ضمان على التجميعة بالكامل</li>
+              </ul>
+            </div>
+            <div class="build-card__actions">
+              <a class="btn btn--gold btn--lg" id="buildWhatsAppBtn" href="#" target="_blank" rel="noopener">
+                <span data-icon="whatsapp" data-icon-size="20"></span>
+                اطلب تجميعتك على واتساب
+              </a>
+              <button class="btn btn--outline-light btn--lg" type="button" data-category="prebuilt">
+                شاهد التجميعات الجاهزة
+                <span data-icon="arrow-left" data-icon-size="18"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <a href="#/" class="brand brand--footer" aria-label="حورس ستور">
+              <span class="brand__mark" data-brand-mark="48"></span>
+              <span class="brand__text">
+                <strong>حورس <em>ستور</em></strong>
+                <small>HORUS STORE</small>
+              </span>
+            </a>
+            <p>وجهتك المصرية الموثوقة لقطع الكمبيوتر والهاردوير الجديدة والمستعملة. بنختار القطع بعناية، بنختبرها، وبنوصلها لك بضمان واضح.</p>
+            <div class="footer-social">
+              <a href="#" class="social-btn" aria-label="فيسبوك حورس ستور" data-social="facebook"><span data-icon="facebook" data-icon-size="18"></span></a>
+              <a href="#" class="social-btn" aria-label="إنستجرام حورس ستور" data-social="instagram"><span data-icon="instagram" data-icon-size="18"></span></a>
+              <a href="#" class="social-btn social-btn--wa" data-wa-link target="_blank" rel="noopener" aria-label="واتساب حورس ستور"><span data-icon="whatsapp" data-icon-size="19"></span></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>روابط سريعة</h3>
+            <ul>
+              <li><a href="#home">الرئيسية</a></li>
+              <li><a href="#products">كل القطع</a></li>
+              <li><a href="#categories">الأقسام</a></li>
+              <li><button type="button" class="footer-link-btn" data-category="prebuilt">التجميعات الجاهزة</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>أقسام الهاردوير</h3>
+            <ul id="footerCategories"></ul>
+          </div>
+
+          <div class="footer-col footer-contact">
+            <h3>تواصل معنا</h3>
+            <ul>
+              <li>
+                <span class="footer-contact__icon" data-icon="whatsapp" data-icon-size="18"></span>
+                <div><small>واتساب الطلبات</small><a data-wa-link href="#" target="_blank" rel="noopener"><b data-wa-display>01028172762</b></a></div>
+              </li>
+              <li>
+                <span class="footer-contact__icon" data-icon="map-pin" data-icon-size="18"></span>
+                <div><small>عنوان الفرع</small><span data-pickup-address>فرع حورس ستور – مدينة نصر، القاهرة</span></div>
+              </li>
+              <li>
+                <span class="footer-contact__icon" data-icon="clock" data-icon-size="18"></span>
+                <div><small>مواعيد العمل</small><span data-store-hours>يومياً من 11 صباحاً حتى 10 مساءً</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="footerYear">2026</span> حورس ستور. جميع الحقوق محفوظة.</p>
+          <div class="footer-pay">
+            <span class="pay-pill"><span data-icon="wallet" data-icon-size="16"></span> الدفع عند الاستلام</span>
+            <span class="pay-pill"><span data-icon="credit-card" data-icon-size="16"></span> إنستاباي / تحويل بنكي</span>
+            <span class="pay-pill"><span data-icon="shield-check" data-icon-size="16"></span> ضمان معتمد</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================ لوحة التحكم ============================ -->
+  <div id="adminApp" class="admin-app" hidden></div>
+
+  <!-- ============================ سلة الحجوزات ============================ -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true" tabindex="-1">
+    <header class="drawer-head">
+      <div class="drawer-head__title">
+        <span class="drawer-head__icon" data-icon="shopping-bag" data-icon-size="22"></span>
+        <div>
+          <h2 id="cartDrawerTitle">سلة الحجوزات</h2>
+          <p id="cartDrawerSubtitle">راجع قطعك وأكمل بيانات الحجز</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="إغلاق السلة">
+        <span data-icon="x" data-icon-size="20"></span>
+      </button>
+    </header>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <footer class="drawer-foot" id="cartDrawerFoot" hidden></footer>
+  </aside>
+
+  <!-- نافذة عامة (تفاصيل المنتج / نماذج الإدارة / التأكيدات) -->
+  <div id="modalRoot"></div>
+
+  <!-- زر المساعدة العائم -->
+  <a class="floating-help" id="floatingWhatsApp" href="#" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب">
+    <span data-icon="whatsapp" data-icon-size="25"></span>
+    <span class="floating-help__text">محتاج مساعدة؟</span>
+  </a>
+
+  <!-- التنبيهات -->
+  <div id="toastRoot" class="toast-root"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:Tahoma,sans-serif;background:#FEF2F2;color:#991B1B;">
+      من فضلك فعّل JavaScript في المتصفح لتشغيل متجر حورس ستور.
+    </div>
+  </noscript>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/utils.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/seed.js" defer></script>
+  <script src="assets/js/storage.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
