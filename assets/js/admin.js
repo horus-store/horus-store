@@ -660,7 +660,28 @@
       if (nextStatus === 'cancelled' && !order.stockRestored) {
         restoreStockForOrder(order);
         order.stockRestored = true;
-        await repo.persistProducts();
+        // Save products to Firestore
+        const productRef = Horus.db.collection('products');
+        const batch = Horus.db.batch();
+        state.products.forEach((product) => {
+          const docRef = productRef.doc(product.id);
+          batch.update(docRef, {
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            condition: product.condition,
+            stock: product.stock,
+            availability: product.availability,
+            warranty: product.warranty,
+            price: product.price,
+            oldPrice: product.oldPrice,
+            specs: product.specs,
+            image: product.image,
+            imageFit: product.imageFit,
+            createdAt: product.createdAt
+          });
+        });
+        await batch.commit();
       } else if (prevStatus === 'cancelled' && nextStatus !== 'cancelled') {
         // إعادة حجز الكميات من المخزون
         const insufficient = (order.items || []).find((item) => {

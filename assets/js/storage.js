@@ -331,6 +331,184 @@
       console.warn('[Horus Store] إعدادات Supabase غير مكتملة – سيتم استخدام LocalStorage مؤقتاً.');
       adapter = createLocalAdapter(CFG.storagePrefix);
     }
+  } else if (CFG.backend === 'firebase') {
+    // استخدام Firebase Firestore
+    if (window.firebase && window.firebase.firestore) {
+      adapter = {
+        type: 'firebase',
+        async loadAll() {
+          const products = await (Horus.db || firebase.firestore).collection('products').get();
+          const orders = await (Horus.db || firebase.firestore()).collection('orders').get();
+          const consignments = await (Horus.db || firebase.firestore()).collection('consignments').get();
+          const settingsDoc = await (Horus.db || firebase.firestore()).collection('settings').doc('1').get();
+          const settings = settingsDoc && settingsDoc.exists ? settingsDoc.data() : {};
+          return {
+            products: products.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.id),
+            orders: orders.docs.map(d => ({ id: d.id, ...d.data() })).filter(o => o.id),
+            consignments: consignments.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.id),
+            settings: settings || {}
+          };
+        },
+        async seed(data) {
+          if (data.products && data.products.length) {
+            const productRef = (Horus.db || firebase.firestore).collection('products');
+            const productBatch = productRef.batch();
+            data.products.forEach(product => {
+              const docRef = productRef.doc(product.id);
+              productBatch.set(docRef, {
+                id: product.id,
+                name: product.name,
+                category: product.category,
+                condition: product.condition,
+                stock: product.stock || 0,
+                availability: product.availability || 'available',
+                warranty: product.warranty || '',
+                price: product.price || 0,
+                oldPrice: product.oldPrice,
+                specs: product.specs || [],
+                image: product.image || '',
+                imageFit: product.imageFit || 'contain',
+                createdAt: product.createdAt
+              });
+            });
+            await productBatch.commit();
+          }
+          if (data.orders && data.orders.length) {
+            const orderRef = (Horus.db || firebase.firestore()).collection('orders');
+            const orderBatch = orderRef.batch();
+            data.orders.forEach(order => {
+              const docRef = orderRef.doc(order.id);
+              orderBatch.set(docRef, {
+                id: order.id,
+                customer: order.customer,
+                items: order.items,
+                subtotal: order.subtotal,
+                shippingEnabled: order.shippingEnabled,
+                shippingCost: order.shippingCost,
+                shippingMode: order.shippingMode,
+                shippingVariable: order.shippingVariable,
+                total: order.total,
+                status: order.status,
+                stockRestored: order.stockRestored,
+                createdAt: order.createdAt
+              });
+            });
+            await orderBatch.commit();
+          }
+          if (data.consignments && data.consignments.length) {
+            const consignmentRef = (Horus.db || firebase.firestore()).collection('consignments');
+            const consignmentBatch = consignmentRef.batch();
+            data.consignments.forEach(item => {
+              const docRef = consignmentRef.doc(item.id);
+              consignmentBatch.set(docRef, {
+                id: item.id,
+                sellerName: item.sellerName,
+                sellerPhone: item.sellerPhone,
+                itemName: item.itemName,
+                condition: item.condition,
+                price: item.price,
+                notes: item.notes,
+                status: item.status,
+                source: item.source,
+                createdAt: item.createdAt,
+                lastConfirmedAt: item.lastConfirmedAt
+              });
+            });
+            await consignmentBatch.commit();
+          }
+          if (data.settings) {
+            const settingsRef = (Horus.db || firebase.firestore()).collection('settings').doc('1');
+            await settingsRef.set({ settings: data.settings });
+          }
+        },
+        async saveProducts(list) {
+          if (!list || !list.length) return;
+          const productRef = (Horus.db || firebase.firestore()).collection('products');
+          const productBatch = productRef.batch();
+          list.forEach(product => {
+            const docRef = productRef.doc(product.id);
+            productBatch.set(docRef, {
+              id: product.id,
+              name: product.name,
+              category: product.category,
+              condition: product.condition,
+              stock: product.stock || 0,
+              availability: product.availability || 'available',
+              warranty: product.warranty || '',
+              price: product.price || 0,
+              oldPrice: product.oldPrice,
+              specs: product.specs || [],
+              image: product.image || '',
+              imageFit: product.imageFit || 'contain',
+              createdAt: product.createdAt
+            });
+          });
+          await productBatch.commit();
+        },
+        async saveOrders(list) {
+          if (!list || !list.length) return;
+          const orderRef = (Horus.db || firebase.firestore()).collection('orders');
+          const orderBatch = orderRef.batch();
+          list.forEach(order => {
+            const docRef = orderRef.doc(order.id);
+            orderBatch.set(docRef, {
+              id: order.id,
+              customer: order.customer,
+              items: order.items,
+              subtotal: order.subtotal,
+              shippingEnabled: order.shippingEnabled,
+              shippingCost: order.shippingCost,
+              shippingMode: order.shippingMode,
+              shippingVariable: order.shippingVariable,
+              total: order.total,
+              status: order.status,
+              stockRestored: order.stockRestored,
+              createdAt: order.createdAt
+            });
+          });
+          await orderBatch.commit();
+        },
+        async saveConsignments(list) {
+          if (!list || !list.length) return;
+          const consignmentRef = (Horus.db || firebase.firestore()).collection('consignments');
+          const consignmentBatch = consignmentRef.batch();
+          list.forEach(item => {
+            const docRef = consignmentRef.doc(item.id);
+            consignmentBatch.set(docRef, {
+              id: item.id,
+              sellerName: item.sellerName,
+              sellerPhone: item.sellerPhone,
+              itemName: item.itemName,
+              condition: item.condition,
+              price: item.price,
+              notes: item.notes,
+              status: item.status,
+              source: item.source,
+              createdAt: item.createdAt,
+              lastConfirmedAt: item.lastConfirmedAt
+            });
+          });
+          await consignmentBatch.commit();
+        },
+        async saveSettings(settings) {
+          if (!settings) return;
+          const settingsRef = (Horus.db || firebase.firestore()).collection('settings').doc('1');
+          await settingsRef.set({ settings });
+        },
+        async reset(data) {
+          // Clear all collections
+          const db = Horus.db || firebase.firestore();
+          await db.collection('products').get().then(snap => snap.docs.forEach(doc => doc.ref.delete()));
+          await db.collection('orders').get().then(snap => snap.docs.forEach(doc => doc.ref.delete()));
+          await db.collection('consignments').get().then(snap => snap.docs.forEach(doc => doc.ref.delete()));
+          await db.collection('settings').doc('1').delete();
+          if (data) await this.seed(data);
+        }
+      };
+    } else {
+      console.warn('[Horus Store] Firebase غيرinitialized – سيتم استخدام LocalStorage مؤقتاً.');
+      adapter = createLocalAdapter(CFG.storagePrefix);
+    }
   } else {
     adapter = createLocalAdapter(CFG.storagePrefix);
   }

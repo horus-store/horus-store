@@ -885,8 +885,45 @@
       });
 
       state.orders.unshift(order);
-      await repo.persistOrders();
-      await repo.persistProducts();
+      // Save orders to Firestore
+      const orderRef = Horus.db.collection('orders');
+      const orderDocRef = orderRef.doc(order.id);
+      await orderDocRef.set({
+        id: order.id,
+        customer: order.customer,
+        items: order.items,
+        subtotal: order.subtotal,
+        shippingEnabled: order.shippingEnabled,
+        shippingCost: order.shippingCost,
+        shippingMode: order.shippingMode,
+        shippingVariable: order.shippingVariable,
+        total: order.total,
+        status: order.status,
+        stockRestored: order.stockRestored,
+        createdAt: order.createdAt
+      }, { merge: true });
+      // Save products to Firestore
+      const productRef = Horus.db.collection('products');
+      const productBatch = Horus.db.batch();
+      state.products.forEach((product) => {
+        const docRef = productRef.doc(product.id);
+        productBatch.update(docRef, {
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          condition: product.condition,
+          stock: product.stock,
+          availability: product.availability,
+          warranty: product.warranty,
+          price: product.price,
+          oldPrice: product.oldPrice,
+          specs: product.specs,
+          image: product.image,
+          imageFit: product.imageFit,
+          createdAt: product.createdAt
+        });
+      });
+      await productBatch.commit();
 
       // تفريغ السلة والمسودة
       state.cart = [];
@@ -918,7 +955,46 @@
       console.error('[Horus Store] فشل حفظ الطلب:', err);
       state.products = prevProducts;
       state.orders = prevOrders;
-      try { await repo.persistOrders(); await repo.persistProducts(); } catch (e2) { /* تجاهل */ }
+      try {
+        // Save orders to Firestore
+        const orderRef = Horus.db.collection('orders');
+        await orderRef.doc(order.id).set({
+          id: order.id,
+          customer: order.customer,
+          items: order.items,
+          subtotal: order.subtotal,
+          shippingEnabled: order.shippingEnabled,
+          shippingCost: order.shippingCost,
+          shippingMode: order.shippingMode,
+          shippingVariable: order.shippingVariable,
+          total: order.total,
+          status: order.status,
+          stockRestored: order.stockRestored,
+          createdAt: order.createdAt
+        }, { merge: true });
+        // Save products to Firestore
+        const productRef = Horus.db.collection('products');
+        const productBatch = Horus.db.batch();
+        state.products.forEach((product) => {
+          const docRef = productRef.doc(product.id);
+          productBatch.update(docRef, {
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            condition: product.condition,
+            stock: product.stock,
+            availability: product.availability,
+            warranty: product.warranty,
+            price: product.price,
+            oldPrice: product.oldPrice,
+            specs: product.specs,
+            image: product.image,
+            imageFit: product.imageFit,
+            createdAt: product.createdAt
+          });
+        });
+        await productBatch.commit();
+      } catch (e2) { /* تجاهل */ }
       Horus.ui.toast('error', 'تعذر حفظ الحجز', (err && err.message) || 'حدث خطأ غير متوقع، حاول مرة أخرى.');
       renderCart();
     }
@@ -1531,6 +1607,24 @@
     } catch (err) {
       console.error('[Horus Store] فشل تحميل البيانات:', err);
       Horus.ui.toast('error', 'تعذر تحميل بيانات المتجر', 'حاول تحديث الصفحة، أو تأكد من إعدادات الاتصال بقاعدة البيانات.');
+    }
+    // Initialize Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDva3oIloKcrqPfwl8HPof_62oktDGnOFO",
+      authDomain: "horus-store-3935e.firebaseapp.com",
+      projectId: "horus-store-3935e",
+      storageBucket: "horus-store-3935e.firebasestorage.app",
+      messagingSenderId: "325488759186",
+      appId: "1:325488759186:web:8459bc21719a4284cbe438",
+      measurementId: "G-KY84X3W6L0"
+    };
+    try {
+      firebase.initializeApp(firebaseConfig);
+      Horus.db = firebase.firestore();
+      // Set Firestore settings
+      Horus.db.settings({ retryWrites: true, cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED });
+    } catch (err) {
+      console.error('[Horus Store] ???? ????? ??????? ?????? Firebase:', err);
     }
     Horus.hydrate(document);
     bindEvents();
