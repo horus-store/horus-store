@@ -337,7 +337,7 @@
       adapter = {
         type: 'firebase',
         async loadAll() {
-          const products = await (Horus.db || firebase.firestore).collection('products').get();
+          const products = await (Horus.db || firebase.firestore()).collection('products').get();
           const orders = await (Horus.db || firebase.firestore()).collection('orders').get();
           const consignments = await (Horus.db || firebase.firestore()).collection('consignments').get();
           const settingsDoc = await (Horus.db || firebase.firestore()).collection('settings').doc('1').get();
@@ -351,7 +351,7 @@
         },
         async seed(data) {
           if (data.products && data.products.length) {
-            const productRef = (Horus.db || firebase.firestore).collection('products');
+            const productRef = (Horus.db || firebase.firestore()).collection('products');
             const productBatch = productRef.batch();
             data.products.forEach(product => {
               const docRef = productRef.doc(product.id);

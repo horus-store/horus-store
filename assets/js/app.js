@@ -1602,12 +1602,6 @@
      الإقلاع
      ============================================================ */
   async function init() {
-    try {
-      await repo.init();
-    } catch (err) {
-      console.error('[Horus Store] فشل تحميل البيانات:', err);
-      Horus.ui.toast('error', 'تعذر تحميل بيانات المتجر', 'حاول تحديث الصفحة، أو تأكد من إعدادات الاتصال بقاعدة البيانات.');
-    }
     // Initialize Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyDva3oIloKcrqPfwl8HPof_62oktDGnOFO",
@@ -1625,6 +1619,12 @@
       Horus.db.settings({ retryWrites: true, cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED });
     } catch (err) {
       console.error('[Horus Store] ???? ????? ??????? ?????? Firebase:', err);
+    }
+    try {
+      await repo.init();
+    } catch (err) {
+      console.error('[Horus Store] فشل تحميل البيانات:', err);
+      Horus.ui.toast('error', 'تعذر تحميل بيانات المتجر', 'حاول تحديث الصفحة، أو تأكد من إعدادات الاتصال بقاعدة البيانات.');
     }
     Horus.hydrate(document);
     bindEvents();
