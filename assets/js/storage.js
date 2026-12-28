@@ -341,7 +341,11 @@
           const orders = await (Horus.db || firebase.firestore()).collection('orders').get();
           const consignments = await (Horus.db || firebase.firestore()).collection('consignments').get();
           const settingsDoc = await (Horus.db || firebase.firestore()).collection('settings').doc('1').get();
-          const settings = settingsDoc && settingsDoc.exists ? settingsDoc.data() : {};
+          const rawSettings = settingsDoc && settingsDoc.exists ? settingsDoc.data() : {};
+          // دعم الشكل القديم { settings: {...} } والشكل المباشر لحقول الإعدادات
+          const settings = (rawSettings && rawSettings.settings && typeof rawSettings.settings === 'object' && !rawSettings.adminPasswordHash)
+            ? rawSettings.settings
+            : (rawSettings || {});
           return {
             products: products.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.id),
             orders: orders.docs.map(d => ({ id: d.id, ...d.data() })).filter(o => o.id),
@@ -418,7 +422,7 @@
           }
           if (data.settings) {
             const settingsRef = (Horus.db || firebase.firestore()).collection('settings').doc('1');
-            await settingsRef.set({ settings: data.settings });
+            await settingsRef.set(data.settings);
           }
         },
         async saveProducts(list) {
@@ -493,7 +497,7 @@
         async saveSettings(settings) {
           if (!settings) return;
           const settingsRef = (Horus.db || firebase.firestore()).collection('settings').doc('1');
-          await settingsRef.set({ settings });
+          await settingsRef.set(settings);
         },
         async reset(data) {
           // Clear all collections

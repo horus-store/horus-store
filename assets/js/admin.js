@@ -79,6 +79,25 @@
     }
   }
 
+  /** قراءة أحدث الإعدادات (وكلمة المرور) مباشرة من Firestore قبل التحقق من الدخول */
+  async function readRemoteSettings() {
+    try {
+      const db = Horus.db || (window.firebase && typeof firebase.firestore === 'function' ? firebase.firestore() : null);
+      if (db) {
+        const snap = await db.collection('settings').doc('1').get();
+        if (snap && snap.exists) {
+          const raw = snap.data() || {};
+          return (raw.settings && typeof raw.settings === 'object' && !raw.adminPasswordHash)
+            ? raw.settings
+            : raw;
+        }
+      }
+    } catch (err) {
+      console.warn('[Horus Store] تعذر قراءة كلمة المرور من Firestore:', err);
+    }
+    return state.settings || {};
+  }
+
   /* ============================================================
      فتح / إغلاق لوحة التحكم
      ============================================================ */
@@ -214,7 +233,7 @@
       </div>`;
   }
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
     const input = $('#adminPassword');
     const password = input ? input.value : '';
@@ -225,13 +244,16 @@
       if (el) el.focus();
       return;
     }
-    if (password !== '123456') {
+    const remote = await readRemoteSettings();
+    const savedHash = (remote && remote.adminPasswordHash) || utils.sha256(Horus.DEFAULT_ADMIN_PASSWORD);
+    if (utils.sha256(password) !== savedHash) {
       ui.loginError = 'كلمة المرور غير صحيحة، حاول مرة أخرى.';
       render();
       const el = $('#adminPassword');
       if (el) el.focus();
       return;
     }
+    state.settings = Object.assign({}, state.settings, remote);
     sessionSet(true);
     ui.authed = true;
     ui.loginError = '';
@@ -1911,10 +1933,21 @@
       return;
     }
     const prevHash = state.settings.adminPasswordHash;
-    state.settings.adminPasswordHash = utils.sha256(p1);
+    const newHash = utils.sha256(p1);
+    state.settings.adminPasswordHash = newHash;
     try {
       await repo.persistSettings();
-      Horus.ui.toast('success', 'تم تغيير كلمة المرور', 'استخدم كلمة المرور الجديدة في الدخول القادم للوحة التحكم.');
+      // التأكد من وصول كلمة المرور الجديدة إلى Firestore قبل إظهار رسالة النجاح
+      const db = Horus.db || (window.firebase && typeof firebase.firestore === 'function' ? firebase.firestore() : null);
+      if (db) {
+        const snap = await db.collection('settings').doc('1').get();
+        const raw = snap && snap.exists ? (snap.data() || {}) : {};
+        const saved = (raw.settings && typeof raw.settings === 'object' && !raw.adminPasswordHash) ? raw.settings : raw;
+        if (!saved || saved.adminPasswordHash !== newHash) {
+          throw new Error('لم يتم حفظ كلمة المرور في Firestore.');
+        }
+      }
+      Horus.ui.toast('success', 'تم تغيير كلمة المرور', 'استخدم كلمة المرور الجديدة للدخول من أي جهاز أو متصفح.');
       renderDashboard();
     } catch (err) {
       state.settings.adminPasswordHash = prevHash;
