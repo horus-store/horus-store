@@ -352,7 +352,7 @@
         async seed(data) {
           if (data.products && data.products.length) {
             const productRef = (Horus.db || firebase.firestore()).collection('products');
-            const productBatch = productRef.batch();
+            const productBatch = (Horus.db || firebase.firestore).batch()
             data.products.forEach(product => {
               const docRef = productRef.doc(product.id);
               productBatch.set(docRef, {
@@ -424,7 +424,7 @@
         async saveProducts(list) {
           if (!list || !list.length) return;
           const productRef = (Horus.db || firebase.firestore()).collection('products');
-          const productBatch = productRef.batch();
+          const productBatch = (Horus.db || firebase.firestore).batch()
           list.forEach(product => {
             const docRef = productRef.doc(product.id);
             productBatch.set(docRef, {
