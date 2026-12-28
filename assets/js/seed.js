@@ -66,7 +66,7 @@
     'ضمان تست شهر'
   ];
 
-  const DEFAULT_ADMIN_PASSWORD = 'horus2026';
+  const DEFAULT_ADMIN_PASSWORD = '123456';
 
   /** إنشاء نسخة جديدة من البيانات الافتراضية (تُستخدم عند أول تشغيل أو إعادة التعيين) */
   function createSeedData() {
